@@ -1,17 +1,27 @@
-# flutter_big_data
+# PageSearch (big-data)
 
-A new Flutter project.
+Offline full-text search in Flutter over a bundled SQLite FTS5 database, ranked by BM25.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Full-text search over a large local dataset using SQLite **FTS5**
+- **BM25** relevance ranking
+- Fully offline: the database ships as an asset and is copied to device storage on first launch
+- Dark-themed, portrait UI with Google Fonts
 
-A few resources to get you started if this is your first Flutter project:
+## Tech stack
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- **Flutter** (Dart >= 3.5)
+- `sqflite` + `sqflite_common_ffi` + `sqlite3_flutter_libs` — the FFI-backed factory is what enables FTS5 support on every platform
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## How it works
+
+1. `InitScreen` copies `assets/search_data.db` to the app's documents directory on first run.
+2. `DbHelper.initFfi()` bootstraps an FFI-backed SQLite factory so FTS5 virtual tables work consistently.
+3. Search queries run against the FTS5 index and results come back ordered by BM25 rank.
+
+## Getting started
+
+1. Install the Flutter SDK (Dart >= 3.5).
+2. Clone the repo and run `flutter pub get`.
+3. `flutter run`
